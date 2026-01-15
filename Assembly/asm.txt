@@ -1,0 +1,20 @@
+
+Assembly/sum_manual.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <sum>:
+   0:	48 31 c0             	xor    %rax,%rax
+   3:	48 85 f6             	test   %rsi,%rsi
+   6:	74 0e                	je     16 <.done>
+
+0000000000000008 <.loop>:
+   8:	8b 17                	mov    (%rdi),%edx
+   a:	48 01 d0             	add    %rdx,%rax
+   d:	48 83 c7 04          	add    $0x4,%rdi
+  11:	48 ff ce             	dec    %rsi
+  14:	75 f2                	jne    8 <.loop>
+
+0000000000000016 <.done>:
+  16:	c3                   	ret
